@@ -54,8 +54,16 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // subexpressions. (For example, your solution should say `appTheme.backgroundColor`
             // once.) You can achieve this by creating multiple intermediate variables, just like
             // `x` in the example above.
+            
+            let avatarColor: Color? = user.avatar?.style.backgroundColor
+            let result: Color?
+            if let unwrappedAvatarColor = avatarColor {
+                result = unwrappedAvatarColor          
+            } else {
+                result = appTheme.backgroundColor      
+            }
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            return result   
 
             // Remember to run the tests when you have completed each step!
         },
@@ -104,8 +112,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            // 1. left side of ?? without ?.
+            let avatarColor: Color?
+            if let unwrappedAvatar = user.avatar {
+                avatarColor = unwrappedAvatar.style.backgroundColor
+            } else {
+                avatarColor = nil
+            }
 
+            // 2. the ?? part
+            let result: Color?
+            if let unwrappedAvatarColor = avatarColor {
+                result = unwrappedAvatarColor
+            } else {
+                result = appTheme.backgroundColor
+            }
+
+            return result
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
             // commonly encounter on this step, the solution is to take a step back, reread the
@@ -136,9 +159,25 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     }
             //
             // Copy the previous implementation here, and remove all the optional binding.
+            // 1. left side of ?? was: if let unwrappedAvatar = user.avatar
+            let avatarColor: Color?
+            switch user.avatar {
+                case .some(let unwrappedAvatar):
+                    avatarColor = unwrappedAvatar.style.backgroundColor
+                case .none:
+                    avatarColor = nil
+            }
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            // 2. the ?? part was: if let unwrappedAvatarColor = avatarColor
+            let result: Color?
+            switch avatarColor {
+                case .some(let unwrappedAvatarColor):
+                    result = unwrappedAvatarColor
+                case .none:
+                    result = appTheme.backgroundColor
+            }
 
+            return result
             // (You’re remembering to rerun the tests after each step, right?)
         },
 
