@@ -189,7 +189,25 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            // 1. left side of ??
+            let avatarColor: Optional<Color>     //Color?
+            switch user.avatar {
+                case .some(let unwrappedAvatar):
+                    avatarColor = unwrappedAvatar.style.backgroundColor
+                case .none:
+                    avatarColor = Optional.none  //nil
+            }
+
+            // 2. the ?? part
+            let result: Optional<Color>     //Color?
+            switch avatarColor {
+                case .some(let unwrappedAvatarColor):
+                    result = unwrappedAvatarColor
+                case .none:
+                    result = appTheme.backgroundColor
+            }
+
+            return result
         },
 
         "Step 5: Make implicit optional wrapping explicit": {
@@ -218,7 +236,27 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here and remove Swift’s automatic Optional wrapping.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+
+            // 1. left side of ??
+            let avatarColor: Optional<Color>
+            switch user.avatar {
+                case .some(let unwrappedAvatar):
+                    avatarColor = unwrappedAvatar.style.backgroundColor   //no wrap because it is already Optional
+                case .none:
+                    avatarColor = Optional.none
+            }
+
+            // 2. the ?? part
+            let result: Optional<Color>
+            switch avatarColor {
+                case .some(let unwrappedAvatarColor):
+                    result = Optional.some(unwrappedAvatarColor)          //result = unwrappedAvatarColor
+                case .none:
+                    result = appTheme.backgroundColor                     //no wrap because it is already Optional
+            }
+
+            return result
+
         },
 
         "Step 6: Verify desugaring using FakeOptional": { try { () -> FakeOptional<Color> in  // 🚨 DO NOT MODIFY THIS LINE! It ensures that you are returning a FakeOptional.
@@ -241,8 +279,26 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // After doing this, your code should still compile and all the tests should still pass.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            // 1. left side of ??
+            let avatarColor: FakeOptional<Color>
+            switch user.avatar.fakeOptional {
+                case .some(let unwrappedAvatar):
+                    avatarColor = unwrappedAvatar.style.backgroundColor.fakeOptional
+                case .none:
+                    avatarColor = FakeOptional.none
+            }
 
+            // 2. the ?? part
+            let result: FakeOptional<Color>
+            switch avatarColor {
+                case .some(let unwrappedAvatarColor):
+                    result = FakeOptional.some(unwrappedAvatarColor)
+                case .none:
+                    result = appTheme.backgroundColor.fakeOptional
+            }
+
+            return result
+            
             // Run the tests one more time, and make sure it says:
             //
             //     Test Suite 'All tests' passed
